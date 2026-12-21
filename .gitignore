@@ -1,0 +1,14 @@
+# 本地导出文件与部署指引
+/album-demo/
+/album-demo.zip
+/相册体验版.html
+/netlify-guide.png
+
+# 本地开发环境
+__pycache__/
+.venv/
+.env
+.env.*
+.netlify/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101010">
+<title>AI 修图成片 · 气泡与扫光演示</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="album.css">
+</head>
+<body>
+<svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="magic" viewBox="0 0 24 24"><path d="M12.4 4H4a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 4 21h15a1.5 1.5 0 0 0 1.5-1.5V12M8.5 15.5l6-6"/><path fill="currentColor" stroke="none" d="M18.2 0Q19 4.5 24 5.5q-5 1-5.8 5.6-1-4.6-5.8-5.6Q17 4.5 18.2 0ZM8 5.6q.5 2.8 3.4 3.4Q8.5 9.6 8 12.4 7.4 9.6 4.6 9 7.4 8.4 8 5.6Z"/></symbol>
+<symbol id="picture" viewBox="0 0 24 24"><rect x="2.6" y="3" width="18.8" height="18" rx="2.6"/><circle cx="9" cy="9" r="1.7"/><path d="m3 18 5.2-4.7 3.2 2.9 4.9-5.1 5 4.8"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.5 3.4 12C-2.3 5.6 6.8-.5 12 6.1 17.2-.5 26.3 5.6 20.6 12Z"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M4 6h3l2-2.6h6L17 6h3a2.2 2.2 0 0 1 2.2 2.2v10A2.2 2.2 0 0 1 20 20.4H4a2.2 2.2 0 0 1-2.2-2.2v-10A2.2 2.2 0 0 1 4 6Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v18M4 13l8 8 8-8"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="restart" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2.2 8M3 4v6h6"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path d="M9 5h12M3 5h1m11 7h6M3 12h7M9 19h12M3 19h1"/><circle cx="6.5" cy="5" r="2.4"/><circle cx="12.5" cy="12" r="2.4"/><circle cx="6.5" cy="19" r="2.4"/></symbol>
+<symbol id="top" viewBox="0 0 24 24"><path d="M4 3h16M12 7v14M5.5 13.5 12 7l6.5 6.5"/></symbol>
+<symbol id="sort" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.5 16V8l-3 3m8-3v8l3-3"/></symbol>
+<symbol id="layout" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><rect x="2.5" y="2.5" width="8.5" height="8.5" rx="1"/><rect x="13" y="2.5" width="8.5" height="8.5" rx="1"/><rect x="2.5" y="13" width="8.5" height="8.5" rx="1"/><rect x="13" y="13" width="8.5" height="8.5" rx="1"/></g></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="signal" viewBox="0 0 74 14"><g fill="currentColor" stroke="none"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="1" width="3" height="12" rx="1"/><path d="M24 5Q32-3 41 5l-1.7 1.7q-7-6-13.6 0ZM27 8q5.4-5.2 11 0l-1.7 1.7q-4-3.6-7.6 0Zm3 3q2.5-2.7 5 0l-2.5 2.6Z"/><rect x="49" y="3.5" width="19" height="7" rx="1.6"/><rect x="71.7" y="5" width="1.5" height="4" rx=".7"/></g><rect x="47" y="1.5" width="23" height="11" rx="3" stroke-width="1" opacity=".75"/></symbol>
+</defs></svg>
+<main>
+ <div id="compactSlot"></div>
+ <section id="menuCompare" hidden aria-label="气泡遮挡顶部菜单对比">
+  <div class="compareTitle"><h1>上滑时，气泡会挡住菜单吗？</h1><button id="exitCompare">返回相册演示</button></div>
+  <p class="compareIntro">观察第一排的滑雪照向上滑动时，气泡是否遮挡菜单。</p>
+  <div class="compareCard">
+   <h2>选择对比方案</h2>
+   <div id="menuPolicy" class="seg"><button data-policy="1">现状模拟</button><button data-policy="2">优化方案</button></div>
+   <p id="policyCopy"></p>
+   <h2>什么时候上滑？</h2>
+   <div id="menuScenario" class="seg"><button data-scene="0">气泡出现后上滑</button><button data-scene="1">先上滑，再出气泡</button></div>
+   <div class="slideControl">
+    <div class="slideHead"><label for="menuSlide">拖动查看上滑过程</label><output id="slideValue" for="menuSlide"></output></div>
+    <input id="menuSlide" type="range" min="0" max="110" step="1" value="0" aria-label="上滑距离，以缩略图高度的百分比表示">
+    <div id="slideLabels"><button data-y="0">起点</button><button data-y="50">半张</button><button data-y="74">分类栏</button><button data-y="106">工具栏</button></div>
+   </div>
+   <div class="compareResult"><strong id="menuResult" role="status"></strong><span id="menuReason"></span></div>
+   <div class="compareActions"><button id="replayMenu"><svg><use href="#restart"/></svg>重播上滑</button><button id="toggleMenu">切换至优化方案</button></div>
+   <p class="compareNote">对比演示会暂停，方便讲解。返回相册演示后，气泡在无操作时显示 3 秒。</p>
+  </div>
+ </section>
+ <div class="device"><section class="phone" aria-label="相册交互预览">
+  <div class="status" aria-hidden="true"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAAAbCAIAAABKqb7HAAANxklEQVR4nI1Yaaxd1XVea+29zzl3eoPHZz/bmMn2e9hmMIUyVMZJLSBqCTSOQjMIFKo2/VOpldpK/Vv1R9X+aCvlT2mKCIoCSpOmIZDiEMoUAYUCDYMx8ewHz+89v/m+e4a991rVOtdOMZiqW1dbV/uec/ea1/ctNAbh/BIQImABRABjmVmCEBEBopx/Bln0DWaETrPDCCTw/9wNICOT0Md2A4b1l3O/RogkBACI5+5FYAbWW+v/gUjWJBYJInP0+oABMIQfVQZJRQeAEPRdi2AYCMACuPqT6AVAhEAgAJYsXGyhGuNTF6rVLtipL7NIf2dRc507qReLBAJ2FGzCxgW9wamJWUQVCmoHxAulESuMCJwJGIFMYCRJRwcGtwytGkAzYG07SdLEGmME1U6py4hV+Y+tvlQXU0Pf+qTHVJ76e6wdH0H0O0G3VwTAIlTzxcrU8tJkvjxThgUMK2RMy0aRMvrEWjJWYsnCF3hGwDasgbJoA4yvGtl9yZYrhoY3Zs1O5Ew4iezUZn2TRVLhjLpBQBA+uhPgx0760SIcL6qMAewrwAioQoGqhGhsUkBkEU6T3OCZ3sr7szPHlhbfmpqcBS6c9cb4GIxBZ0304cIwM2SquNVmt10xduvols0maRdlM1QZROQYo2dW06qPkRAxIn0sYP43PD5xDqBC6+ufUB7qwPrVCYOc/04MIhrZyISBbGHMYmJfnph44dTRQ8Vy0WkWBJ5jqkkDts5mtRcKmypuSdPf3r77s5dcObTcbczNrTaUBC/sgQRRhAwJqOk4CBIQRKylU3szAHEtbt8+Gj/nnaJKA7NGE/STW61yfnFtAfWmWsr0DVIrz5ox9bOIyOA9mMzQ/tHNaxpJ8+jh/16ap06zTBJfeGMMMRCziLFGYAjgwPU33bl+dNPM7Nre8oDkGPIIQZwJBtE6CZHYiI82cazZhxIksqDaXAtLCKzSsBgCjhIFHFmLFEMlEI1F5pBYIzFUviCjJSewV6tr4hBCipDGYCwmVRWCsOcgJIwMBgQjxKIVi+Hu/A2t9r3jO69Nm67bI6/PRNRCJehS4piy7B/bvas9OJKHwapKiEMdIupo0XJdRk4braLi3HDP58a4QXSEEMAHwMV8OSJFQvLSJG5jRiQWqShyBLZWyx+BBkzBnBPkhCuxyIDUoBzBJjFpzPby0vecM6HXG2w1Yz8zRZDUQ4YgAqcAFCQFFOP2XXrFxJF3TwcfjGWtZpGtERf40ubA3k1bLwFDRS9GL0gaUbprzAdmMLSCeBZjY/OGzuYNi1MzC6enB8jmledG2hrfma4bjsZURTl36sPeUnd1EC57SWIix36yQYgma85GX3Yao9sv91Vv/vDRFqOlJAe7kODQtu2NhkUDPvfzH55pdot29BAj+0o4WsJEKzIAR1v5NVm6Z8Pm12YnZ8/OVBlUpm4U7Ks22l/betkmwIFuz1QFaXyrKTXN0WizI+4hTxfd8d/cN/ylA7BxY/7Ev//XPz7CVe6GB3d+7na4+05ICKoKsgwmJt/9528vvXWo44gN5sxJknHglGh2eakzvn38vnvhqm3wwQcn/vjPWmmrDCCD7Rvu+wrceiMsL0Cjocn2zuE3H/r2/Idn1hCmaK0zImKtraqKkCTGpCyHHO1ZP/rezExZh7RFIht5TZru2rBhqKraVZGgnnK/ASOydnyN6dBp3PLV+2HfzZD3YDBdHGqtJMBVNXbdDrjndjjzwbPffSydntt02dbNf/SH49+4/7k//4vYhVanPXbP18rjx1595dU0L3fu29t44MvafZsWmlmPxUeZ7M7u/eJd8Nlfn/npwdefPJgZt+2WGzfcdc8183c8/a2HB0uwUTtQCEGTTKNWaw+HYPN819CqHWlzKcQqEBljUoCRTntdkjVDTKN2wb4mZE0kiRLQUBXDxk2bYOdVRx979NEHHwSiHKECTjrNtZdtgWb6sx8//ov33lucn/vpUwfLXx6GrZuGR0cWy96qTaOw97b0dw54l7BLGr9xK5w8/dBf/hXMzINLgAwQ9nwJ14yD+B8+fXDmzNSHp04/+9wLMHMGdl+1HH2MMSHt1GhNGTyQYY1+EokpyBrGbYOrbQwxaoKBQ9zYGWoBUggiGt0eOKBEYtYaA3W64+LU1OQ/fPPQD5+6IlrIQ8aSgqtWisUPp8CHDRs2VMALxcrA2qF0ZB1MnJo8eWL10PDk6Ql48qnF736vxWbQpb3Hf/L8X//duvkCVhg4kYqBxRkDR44A0eWXX8keUko3rd0I7SE4cjy1qRU2wpEDg/RzT6K2XzREwmlVjQx0BDgiWQ7aYoeazUwhV7/gaFdQXCGqPRltkpmx5VJveXFpfSlrKwHvta9BHBgYeOWll/desmn885/fPrbDzMzCjm3g41PfeZTQYmDx/rV/+T4DZtYlwBOHDg2rYT1UAImmpCAMDw4e/MH3bxpd95mvfRW2Xa1S7LgcTp968kdP2Pp6UtAI6kR1iGgOR7aJLXyVpOlAs0FgjLOWiBxDM2uAaCW11sYYUerWaDi15L0HIWZ2ltoALmJWBTAYjBRc5UFiitNnZzZzNGNjsKULq1b3jh4ry2hYO9iAYKy8IKQA4iuL0LAmWANGZVPkgkhgnEvzPO8MtOC6MXAOnJ05+n5VhQxtRCiiJzTat40TAX2ZhCuv9iSMCGIwSLAiEoEXuiuyXpXmEECEEMmlCjOiN0ghBgAiVUEBjIkMQcuCy9KVlXz/gQP2tz438/wLB5/+WcdljcHB/V+//64Hfv+Vv/nb6vTkcq9H0fejPCVkXxkF7Ioh9CKiMnhpuH0P/B7s2fnSI49Mv/EORt66++rdd3/h7oE1z/79N7uLC8PNLBQloVWcpkhZgwgRU9fIQXwMEqNSlRoLwfTSQlU7EhWVKO4IwkGgYgEySZJYQCsoIhVrywfjJGAv99nQsL1tL/S6L/zbj1qnpzefmPPPv/Hzbz0MI2vHb7nxpOQyum7nn/7J7i9/abHVFGedtdoC+xhaWHwVJay//DK4emd459B/PnEwPX5m3emld7/zOD/zc9ixgzauWkbOhcko+ooaL1rQtPchxhgF7fLyCgBb5jpqwUx3V7oS2do6LAlF2CvC7SMqhUnGhBCUMyiQUZ9lLiEiLZeGIEsa7cxZXJ6f7WTJpo0jQBJCKH3VGOzADdfDrTcXNeRSQGT0ClAELWokxJWVHJyzadJuNso8z5eXBhotarXBkZIVYSArZATBGCuoEVVzROxVlSc7ObuAQDFGbZoBZGZl5cTc/FjWLKBwws5YK3WnJOdjFYFrAEaEtueXWqkDI1XZs4SxLFaeeab1xbvv/MZ9h158JU4vXLp9rHX3HTA3/e7Lr46YLJydhwf/aXJuvmkEKp8mtgw+hgKc8piqKo215dkFePUNuPnaL3z9K8dffh1Lv2/f7XDdHnjnF2Fubl2jaQP6EKwxRVFYa1EZWVRkmTXPFPmp7oInJVbKjT3IPBdvnT558/iuZpJx0bOalCA19FPHGaPwjKnPQDIAmJruFEUWfAvwpX99/JboG/v3jf3uvRAAEgfvv//iYz8oTpwcoSSfnH57brHg0LapETBohcuWMTC3CBaHskZG1F1cfv3Bh64rlodu2nPt2M6a1iTy3DMv/vjJZHapJRiKXHUg6wwkLqmqMio1IGw13z5+ZAJCQSkah+pzwRTkUkr/4Lobrm931q4UraokjchAKSpuZ7Q26QXWziVhxWHYvGVxpddc7DZiKHyBjSQOdNzgoGlmZfBnJiZcr9yIjvKikbW89yJSY1kDEo3DRWFZP0rG9E4dXtXMmNKFsqpa6cDoBkkSm2VTM/PLU2dXsQwJN0JMRJiwqkLLZTHGAMxGifLJGB9++83X/MpM1syzFC0ZUn5vG1x+Zu3ogV3XbGca6OYNjhi9TWoQoXTLRGN0rhCCJHYRjBjbBHHRW4DCVwVRZU2htEY6xqaRTV5l1rCWRgxVlTqnIAQgcMXOldSI0TeoMhIQHLqk56sSoExsWVfYFrlODC4Gh0psxViOMcNUEHKJsZEuITxz4uhjE8emnFtOM41XQU3wUlTi52Y+aJ5omq3br2y1aLmbBE1Sl9hKU0YwRlLXGog4ZLQWgQRTM6eGs4lWGIx9LhkCMRhnlYnUHThLlGv0Caclq1ySS6XdSsgUQUpVZkAJQstHHUMAUKwgapEIqC8Kex3ksGejVpsH/I+TR5+aODZD0Gukno32yJr6AyB7giWGZ4/90paRto1fOTjQ6hkXfeUrck6U/GgvhZon2hjreh9/RRi18ANTvGA6w5p651mnrnMVsuY2tcPPPV6boP/XeoWce8xQBJ1vSE2rwVmPpnTuLPBzJ48+/cGxEwDdRlYao/8b4gUzABBps/LNXc2BO7aNXzW8ZtD7QUHjvaldpxBGHaKLlCFcZDTzf0xnPm1ddDTFNcPuM3qs23UuuMA8a+Qnh996c2H2OELRSXK0kdGZzGjQfFQZAIzSBGgDrAa4dnDNns1bR1w60u6kEk2f3KAofqtNrWM4DbOP7zWPv8j5pyl50XNWZTBwrGd4UlRxYn7h8NTke4uzR8AvOug2XUHGRx0bpJSANo+PTmdAHBGxmKi81II0ANYArWu3MqAMMbUmMYkOquqBW+J0KKTRceHeHxZ98vzTPHNxJYW6RRlQyhC7RbFUFl2IBVDuTM9S6UyFEhV5Kbxk1unR/wCS9FKwYN2H6AAAAABJRU5ErkJggg=="><img alt="" src="data:image/png;base64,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"></div>
+  <header><strong>Ace Pro 2</strong><span class="muted">已下载</span><div class="space"></div>
+   <div class="device-tools"><button data-preview="相机连接" aria-label="相机连接"></button><button id="order" aria-label="切换日期排序"></button><button id="select" aria-label="选择照片" aria-pressed="false"></button></div>
+  </header>
+  <nav aria-label="相册分类"><button data-tab="all">全部</button><button data-tab="director">AI导演</button><button data-tab="fav">收藏</button><button data-tab="videos">视频</button><button data-tab="photos">照片</button><button class="live-tab" data-tab="live">实况</button><button id="filter" aria-label="筛选照片"><svg viewBox="0 0 24 24"><path d="M3 4h18l-7 9v7h-4v-7Z"/></svg></button></nav>
+  <section id="gallery" aria-label="相册照片" tabindex="0"></section>
+  <div id="filterMenu" hidden><button data-tab="all">全部照片</button><button data-tab="ai">AI 灵感修图</button><button data-tab="raw">原图</button></div>
+  <div id="switchView"><button aria-label="网格视图" aria-pressed="true"><svg><use href="#layout"/></svg></button><button aria-label="按日期分组" aria-pressed="false"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 2h22v3H1zM2 7h20v15H2z"/><text x="12" y="19" text-anchor="middle" font-size="12" font-weight="700" fill="#222" stroke="none">24</text></svg></button></div>
+  <div id="scrollKeys"><button id="groupUp" aria-label="上一组"><svg><use href="#back"/></svg></button><button id="groupDown" aria-label="下一组"><svg><use href="#back"/></svg></button></div>
+  <footer><button data-preview="首页" aria-label="首页"></button><button data-tab="all" aria-label="相册"></button><button data-preview="拍摄" aria-label="拍摄"></button><button data-preview="剪辑" aria-label="剪辑"></button><button data-preview="我的" aria-label="我的"></button></footer>
+  <div id="detail" hidden><div class="tools"><button id="backBtn" aria-label="返回相册"><svg><use href="#back"/></svg></button><div id="detailTitle"></div><button id="like" aria-label="切换收藏"><svg><use href="#heart"/></svg></button></div><div class="large"><img alt="照片预览" draggable="false"><button id="prevPhoto" aria-label="上一张"><svg><use href="#back"/></svg></button><button id="nextPhoto" aria-label="下一张"><svg><use href="#back"/></svg></button></div><p id="photoCount"></p></div>
+  <div id="toast" role="status"></div>
+ </section></div>
+ <div id="shade" hidden></div>
+ <aside id="panel" aria-label="相册演示设置">
+  <button id="close" aria-label="收起设置"><svg><use href="#cross"/></svg></button>
+  <div class="intro"><div class="brand"><svg><use href="#magic"/></svg></div><h1>AI 修图成片</h1></div>
+  <p class="sub">气泡只出现一次，每张新增 AI 成片只扫一次。</p>
+  <div class="card">
+   <div id="modeSlot">
+    <section id="comparison" aria-label="提示方案对比">
+     <h2>气泡什么时候出现？<span>更改设置会重新演示</span></h2>
+     <div id="compactTools"><button id="replay" aria-label="重新体验"><svg><use href="#restart"/></svg></button><button id="settings" aria-label="演示设置"><svg><use href="#gear"/></svg></button></div>
+     <div id="modes" role="group" aria-label="气泡与扫光的时序">
+      <button data-mode="A"><b>A</b>先气泡</button>
+      <button data-mode="B"><b>B</b>先扫光</button>
+      <button data-mode="C"><b>C</b>同时出现</button>
+
+     </div>
+     <p id="explain" aria-live="polite"></p>
+     <div id="timing">
+      <h2>图片陆续加载时，怎么扫光？</h2><button class="compactRule openCompare">查看顶部菜单遮挡对比 ↗</button>
+      <div class="seg" id="trigger" role="group" aria-label="新增成片的扫光方式"><button data-value="0">逐张扫光</button><button data-value="2">等新增成片到齐</button><button data-value="3">按时间合并</button></div>
+      <div id="windowRow"><span>最多等多久？</span><div class="seg" id="interval" role="group" aria-label="合并等待时间"><button data-value="500">0.5 秒</button><button data-value="1000">1 秒</button><button data-value="2000">2 秒</button></div></div>
+      <p id="triggerHint"></p>
+     </div>
+    </section>
+   </div>
+   <div class="field environment"><h2><label for="speed">缩略图加载场景</label><select id="speed">
+    <option value="0">快速加载</option><option value="1">常规加载</option><option value="2">弱网</option><option value="3">原视频的加载速度</option><option value="4">低性能设备 · 同时加载 2 张</option><option value="5">最新成片延迟 12 秒</option><option value="6">部分图片加载失败</option>
+   </select></h2><p id="range"></p></div>
+   <div class="field bubbleRules">
+    <div class="tapAction"><h2>点击气泡后</h2><div class="seg" id="action"><button data-value="1">看大图</button><button data-value="0">仅收起</button></div></div>
+    <p class="manualHint">触碰其他位置立即收起。无操作时，3 秒后自动收起。</p>
+   </div>
+   <div class="field"><h2>气泡出现前<span class="help">滑动时不显示</span></h2>
+    <div class="seg" id="placement"><button data-value="0">不滑动</button><button data-value="50">上滑半张</button><button data-value="75">上滑 ¾ 张</button></div>
+    <p id="visibilityHint">停下后，选露出至少一半且角标完整可见的最新成片。</p>
+   </div>
+   <details class="field jump" id="advanced"><summary>入口和快速滑动<span id="entrySummary"></span></summary>
+    <div class="field behavior start-options">
+     <div><h2>从哪里进入？</h2><div class="seg" id="entry"><button data-value="0">全部</button><button data-value="1">收藏</button><button data-value="2">照片</button></div></div>
+     <div><h2>哪些页面有提醒？</h2><div class="seg" id="scope"><button data-value="0">各页面</button><button data-value="1">仅「全部」</button></div></div>
+    </div>
+    <div class="field"><h2>模拟快速滑动</h2><div class="seg" id="fastScroll"><button data-value="2">滑到第 3 组</button><button data-value="5">滑到第 6 组</button></div></div>
+    <details class="field jump"><summary>跳到其他日期<span id="group"></span></summary><div id="strip"></div><button id="locate">定位最新成片</button></details>
+   </details>
+   <div class="line"></div>
+   <div class="live"><h2>本屏新增 AI 成片<span id="count"></span></h2>
+    <div id="times" aria-label="本屏新增成片加载与扫光时间"></div>
+    <div id="timeStat"></div>
+    <div class="statusLine"><span id="led"></span><span id="state" aria-live="polite"></span></div><p id="hint"></p>
+   </div>
+  </div>
+  <div class="actions"><button id="again"><svg><use href="#restart"/></svg>重新体验</button><button class="openCompare">顶部菜单遮挡对比 ↗</button></div>
+ </aside>
+</main>
+<script src="album.js"></script>
+</body></html>
